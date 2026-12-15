@@ -22,6 +22,20 @@ python convert_save.py <输入存档.dat> <输出存档.dat> [--zip]
 python convert_save.py rep+persistentgamedata1.dat converted.dat --zip
 ```
 
+## 给 AI Agent 安装使用
+
+Agent（Claude Code、OpenCode 等）可以用 `curl` 下载单文件脚本，无需 git 克隆：
+
+```bash
+# 下载到当前目录
+curl -fsSL -o convert_save.py https://raw.githubusercontent.com/Lehmaning/tboi-convert/main/convert_save.py
+
+# 直接运行（不落盘，适合一次性转换）
+python <(curl -fsSL https://raw.githubusercontent.com/Lehmaning/tboi-convert/main/convert_save.py) <输入存档.dat> <输出存档.dat> --zip
+```
+
+脚本是纯 Python 标准库，任何环境有 `python3` 即可运行。
+
 ## 原理
 
 存档结构：16 字节文件头（版本串，如 `ISAACNGSAVE10R`）+ 若干节（节 ID + 容量 + 条目数 + 数据）。校验和是非标准 CRC-32（poly `0xedb88320`、seed `0xfedcba76`），覆盖 `[0x10, 长度-4)`，不匹配则游戏视为损坏数据。
